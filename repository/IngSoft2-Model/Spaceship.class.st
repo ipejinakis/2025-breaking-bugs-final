@@ -65,6 +65,11 @@ Spaceship >> canPlay [
 	^ self getShields > 0
 ]
 
+{ #category : 'getter' }
+Spaceship >> discardRandomCard [ 
+	cards remove: cards atRandom
+]
+
 { #category : 'behavior' }
 Spaceship >> extractCardIfAvailable: aCard [ 
 	| foundCard |

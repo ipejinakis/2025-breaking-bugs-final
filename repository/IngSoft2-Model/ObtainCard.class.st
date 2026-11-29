@@ -2,7 +2,8 @@ Class {
 	#name : 'ObtainCard',
 	#superclass : 'Effect',
 	#instVars : [
-		'cardSupplier'
+		'cardSupplier',
+		'cardAction'
 	],
 	#category : 'IngSoft2-Model',
 	#package : 'IngSoft2-Model'
@@ -19,11 +20,16 @@ ObtainCard class >> with: aSpecificCard [
 ]
 
 { #category : 'initialization' }
-ObtainCard >> applyTo: aSpaceship in: aGame [
-	aSpaceship receiveCard: cardSupplier value
+ObtainCard >> applyTo: aSpaceship in: aGame [ 
+	cardAction applyTo: aSpaceship
 ]
 
 { #category : 'initialization' }
-ObtainCard >> initializeWith: aCard [
-	cardSupplier := aCard.
+ObtainCard >> initializeWith: aCardSupplier [ 
+	cardAction := GiveCardAction supplying: aCardSupplier
+]
+
+{ #category : 'initialization' }
+ObtainCard >> reversed [ 
+	cardAction := cardAction reversed
 ]

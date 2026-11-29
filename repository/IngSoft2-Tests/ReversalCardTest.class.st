@@ -108,3 +108,30 @@ ReversalCardTest >> testReversalCardMakesMoonWalkSendOtherSpaceshipsForward [
 	
 
 ]
+
+{ #category : 'tests' }
+ReversalCardTest >> testReversalCardMakesObtainCardDiscardACard [
+
+	| aGame aSpaceship aSpaceship2 aCard aTileBuilder aBoard finishLine |
+	finishLine := 20.
+	aCard := ReversalCard new.
+	aSpaceship := Spaceship with: (OrderedCollection with: aCard).
+	aSpaceship2 := Spaceship with: (OrderedCollection with: SpeedCard new with: SpeedCard new).
+	aTileBuilder := TilesBuilder with: finishLine.
+	aTileBuilder with: ObtainCard new at: 4.
+	aBoard := Board
+		          withSize: finishLine
+		          andWormholeFrom: 8
+		          to: 15
+		          and: aTileBuilder build.
+	aGame := GameBuilder new
+		         addSpaceship: aSpaceship;
+		         addSpaceship: aSpaceship2;
+		         addBoard: aBoard;
+		         addDice: (SequentialFixedDice onFaces: { 6. 4 });
+		         build.
+
+	aGame playRoundUsing: aCard of: aSpaceship to: 4.
+
+	self assert: (aGame getCardsOf: aSpaceship2) size equals: 1
+]

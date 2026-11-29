@@ -30,3 +30,8 @@ Tile >> initializeWith: anEffect [
 
 	effect := anEffect
 ]
+
+{ #category : 'behavior' }
+Tile >> reverse [ 
+	effect reversed
+]

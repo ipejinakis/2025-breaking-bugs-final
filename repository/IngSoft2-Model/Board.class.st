@@ -179,6 +179,11 @@ Board >> sizeInTiles [
 	^ length asWholeParsecs
 ]
 
+{ #category : 'accessing' }
+Board >> tileAt: aTileNumber [
+		^ tiles at: aTileNumber + 1 ifAbsent: [nil]
+]
+
 { #category : 'initialization' }
 Board >> wormholeEntryTile [
 	^ wormholeEntry asWholeParsecs

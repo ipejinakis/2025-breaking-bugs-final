@@ -30,3 +30,8 @@ PermanentCard >> undoEffect: aGame to: aTargetSpaceship [
 
 	self subclassResponsibility
 ]
+
+{ #category : 'behavior' }
+PermanentCard >> validTarget: aTargetSpaceship for: aSpaceship in: aGame [
+	^ aGame checkValid: aTargetSpaceship for: aSpaceship inCard: self 
+]

@@ -10,3 +10,8 @@ NoEffect >> applyTo: aSpaceship in: aGame [
 
 	
 ]
+
+{ #category : 'operations' }
+NoEffect >> validTarget: aTarget for: aSpaceship in: aGame [ 
+	^ nil
+]

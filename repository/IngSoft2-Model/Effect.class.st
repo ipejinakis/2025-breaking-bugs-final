@@ -10,3 +10,8 @@ Effect >> applyTo: aSpaceship in: aGame [
 
 	self subclassResponsibility
 ]
+
+{ #category : 'operations' }
+Effect >> reversed [
+	^ self
+]

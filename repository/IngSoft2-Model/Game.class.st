@@ -36,11 +36,11 @@ Game >> checkIfGameHasAlreadyFinished [
 
 { #category : 'behavior' }
 Game >> checkValid: aTargetSpaceship for: spaceship inCard: aCard [
-
 	|spaceshipSearch|
     spaceshipSearch := (spaceships select: [ :s | s ~= spaceship ]).
     spaceshipSearch := spaceshipSearch detect: [ :s | s = aTargetSpaceship ]  ifNone: [ ^ nil].
 	 spaceshipSearch hasOwner  ifTrue: [ ^ nil ].
+	
 	 ^ spaceshipSearch.
     
 ]
@@ -237,7 +237,7 @@ Game >> playRoundUsing: aCard of: theSpaceship [
 ]
 
 { #category : 'behavior' }
-Game >> playRoundUsing: aCard of: theSpaceship to: targetSpaceship [
+Game >> playRoundUsing: aCard of: theSpaceship to: target [
 
 	| activeSpaceships penalizeSpaceships card cardToPlay |
 	activatedAtomicBomb := false.
@@ -250,7 +250,7 @@ Game >> playRoundUsing: aCard of: theSpaceship to: targetSpaceship [
 			cardToPlay := (aSpaceship = theSpaceship) 
                 ifTrue: [ aCard ] 
                 ifFalse: [ NoEffectCard new ].
-			self playSpaceshipTurn: aSpaceship usingCard: cardToPlay against: targetSpaceship]].
+			self playSpaceshipTurn: aSpaceship usingCard: cardToPlay against: target]].
 	
 	penalizeSpaceships := spaceships select: [ :aSpaceship |
 		                      aSpaceship getShields = 0 ].
@@ -259,9 +259,9 @@ Game >> playRoundUsing: aCard of: theSpaceship to: targetSpaceship [
 ]
 
 { #category : 'initialization' }
-Game >> playSpaceshipTurn: aSpaceship usingCard: aCard against: aTargetSpaceship [
+Game >> playSpaceshipTurn: aSpaceship usingCard: aCard against: aTarget [
 
-	| positionsToAdvance newPosition card targetSpaceship |
+	| positionsToAdvance newPosition card target |
 	positionsToAdvance := self getAllDiceValuesFrom: dice.
 	
 	newPosition :=  aSpaceship obtainNewPosition: positionsToAdvance.
@@ -274,12 +274,12 @@ Game >> playSpaceshipTurn: aSpaceship usingCard: aCard against: aTargetSpaceship
 	activatedAtomicBomb ifFalse: [battle checkForBattleIfNeededWith: aSpaceship].
 	hasFinished := aSpaceship hasReached: lapsToWin.
 	
-	targetSpaceship := self checkValid: aTargetSpaceship for: aSpaceship inCard: aCard.
-	card := aCard checkIfEffectCanBeApplyToTarget: targetSpaceship.
+	target := aCard validTarget: aTarget for: aSpaceship in: self.
+	card := aCard checkIfEffectCanBeApplyToTarget: target.
 	
 	card := aSpaceship extractCardIfAvailable: card.
-	card implementEfectBy: aSpaceship on: targetSpaceship in: self.
-	card addToActiveCardsOf: self
+	card implementEfectBy: aSpaceship on: target in: self.
+	card addToActiveCardsOf: self.
 ]
 
 { #category : 'behavior' }
@@ -303,4 +303,9 @@ Game >> removeActivePermanentCard: aPermanentCard [
 { #category : 'initialization' }
 Game >> spaceshipsDo: aBlock [
 	spaceships do: aBlock
+]
+
+{ #category : 'initialization' }
+Game >> tileAt: aTileNumber [
+	^board tileAt: aTileNumber 
 ]

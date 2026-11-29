@@ -30,3 +30,7 @@ Card >> redoAsInstantBy: aSpaceship to: aTargetSpaceship in: aGame [
 { #category : 'adding' }
 Card >> redoAsPermanentBy: aSpaceship on: aTargetSpaceship in: aGame [
 ]
+
+{ #category : 'adding' }
+Card >> validTarget: aTargetSpaceship for: aSpaceship in: aGame [
+]

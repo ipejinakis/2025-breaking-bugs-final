@@ -21,3 +21,8 @@ InstantCard >> redoAsInstantBy: aSpaceship to: aTargetSpaceship in: aGame [
 	self implementEffect: NoEffectCard new by: aSpaceship to: aTargetSpaceship in: aGame
 
 ]
+
+{ #category : 'behavior' }
+InstantCard >> validTarget: aTargetSpaceship for: aSpaceship in: aGame [
+	^ aGame checkValid: aTargetSpaceship for: aSpaceship inCard: self 
+]

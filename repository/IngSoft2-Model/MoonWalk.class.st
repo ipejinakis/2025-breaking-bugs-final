@@ -25,3 +25,8 @@ MoonWalk >> initializeFor: aNumberOfPositionsToGoBack [
 
 	numberOfPositionsToGoBack := aNumberOfPositionsToGoBack
 ]
+
+{ #category : 'operations' }
+MoonWalk >> reversed [ 
+	^ numberOfPositionsToGoBack := numberOfPositionsToGoBack * -1
+]

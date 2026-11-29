@@ -5,9 +5,18 @@ Class {
 	#package : 'IngSoft2-Model'
 }
 
+{ #category : 'converting' }
+AtomicBomb class >> reversed [
+
+]
+
 { #category : 'operations' }
 AtomicBomb >> applyTo: aSpaceship in: aGame [
 	aGame spaceshipsDo: [ :ship | ship receiveAtomicBomb ].
 	aGame disableBattleForThisTurn.
 	aGame registerAppliedEffect: self
+]
+
+{ #category : 'operations' }
+AtomicBomb >> reversed [
 ]

@@ -5,7 +5,11 @@ Class {
 		'wormholeEntry',
 		'wormholeExit',
 		'tiles',
-		'length'
+		'length',
+		'wormholeReversed'
+	],
+	#classInstVars : [
+		'newPosition'
 	],
 	#category : 'IngSoft2-Model',
 	#package : 'IngSoft2-Model'
@@ -130,7 +134,21 @@ Board >> checkSize: aDistance [
 ]
 
 { #category : 'initialization' }
-Board >> correctPositionAfterWormholeIfNeeded: aSpaceshipPosition [
+Board >> correctPositionAfterWormholeIfNeeded: aSpaceshipPosition [ 
+
+	"((aSpaceshipPosition = self wormholeEntryTile) and: [ aSpaceshipPosition = numberTile ]) ifTrue: [ ^ self wormholeExitTile - self getSize].
+	((aSpaceshipPosition = self wormholeExitTile) and: [ aSpaceshipPosition = numberTile ]) ifTrue: [ ^ self wormholeEntryTile + self getSize].
+	aSpaceshipPosition = self wormholeEntryTile ifTrue: [ ^ self wormholeExitTile ].
+	aSpaceshipPosition = self wormholeExitTile ifTrue: [ ^ self wormholeEntryTile ]."
+	wormholeReversed ifTrue: [ ^ self reversedWormholeDestinationFor: aSpaceshipPosition ].
+	^ self wormholeDestinationFor: aSpaceshipPosition
+]
+
+{ #category : 'initialization' }
+Board >> correctPositionAfterWormholeIfNeeded: aSpaceshipPosition with: numberTile [
+
+	((aSpaceshipPosition = self wormholeEntryTile) and: [ aSpaceshipPosition = numberTile ]) ifTrue: [ ^ self wormholeExitTile - self getSize].
+	((aSpaceshipPosition = self wormholeExitTile) and: [ aSpaceshipPosition = numberTile ]) ifTrue: [ ^ self wormholeEntryTile + self getSize].
 	aSpaceshipPosition = self wormholeEntryTile ifTrue: [ ^ self wormholeExitTile ].
 	aSpaceshipPosition = self wormholeExitTile ifTrue: [ ^ self wormholeEntryTile ].
 	^ aSpaceshipPosition
@@ -138,9 +156,12 @@ Board >> correctPositionAfterWormholeIfNeeded: aSpaceshipPosition [
 
 { #category : 'initialization' }
 Board >> correctPositionIf: aSpaceship passTheLine: aSpaceshipPosition withLapLimit: lapLimit [
-	| lapsCompleted newPosition |
+	| lapsCompleted newPosition  positionFromStart currentLaps |
+	currentLaps := aSpaceship getLapsCompleted.
 	lapsCompleted := aSpaceshipPosition // self sizeInTiles.
-	newPosition := aSpaceshipPosition \\ self sizeInTiles.
+	positionFromStart := aSpaceship getLapsCompleted.
+	positionFromStart := ((currentLaps * self sizeInTiles) + aSpaceshipPosition) max: 0.
+	newPosition := positionFromStart \\ self sizeInTiles.
 	aSpaceship incrementLapsBy: lapsCompleted.
 	aSpaceship getLapsCompleted >= lapLimit ifTrue: [ ^ self sizeInTiles ].
 	^ newPosition
@@ -171,7 +192,15 @@ Board >> initializeWith: aTileCollection andLength: aLength andWormholeFrom: anE
 	length := aLength.
 	tiles := aTileCollection.
 	wormholeEntry := anEntry.
-	wormholeExit := anExit
+	wormholeExit := anExit .
+	wormholeReversed := false.
+]
+
+{ #category : 'initialization' }
+Board >> reversedWormholeDestinationFor: aSpaceshipPosition [
+	aSpaceshipPosition = self wormholeEntryTile ifTrue: [ ^ self wormholeExitTile - self getSize ].
+	aSpaceshipPosition = self wormholeExitTile ifTrue: [ ^ self wormholeEntryTile + self getSize ].
+	^ aSpaceshipPosition
 ]
 
 { #category : 'initialization' }
@@ -182,6 +211,13 @@ Board >> sizeInTiles [
 { #category : 'accessing' }
 Board >> tileAt: aTileNumber [
 		^ tiles at: aTileNumber + 1 ifAbsent: [nil]
+]
+
+{ #category : 'initialization' }
+Board >> wormholeDestinationFor: aSpaceshipPosition [
+	aSpaceshipPosition = self wormholeEntryTile ifTrue: [ ^ self wormholeExitTile ].
+	aSpaceshipPosition = self wormholeExitTile ifTrue: [ ^ self wormholeEntryTile ].
+	^ aSpaceshipPosition
 ]
 
 { #category : 'initialization' }

@@ -137,8 +137,7 @@ Spaceship >> hasReached: lapsToWin [
 
 { #category : 'behavior' }
 Spaceship >> incrementLapsBy: lapsIncremented [
-
-	laps := laps + lapsIncremented
+	laps := (laps + lapsIncremented) max: 0.
 ]
 
 { #category : 'initialization' }

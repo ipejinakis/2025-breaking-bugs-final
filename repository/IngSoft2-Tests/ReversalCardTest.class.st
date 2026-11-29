@@ -135,3 +135,66 @@ ReversalCardTest >> testReversalCardMakesObtainCardDiscardACard [
 
 	self assert: (aGame getCardsOf: aSpaceship2) size equals: 1
 ]
+
+{ #category : 'tests' }
+ReversalCardTest >> testReversalCardMakesWormholeExitLeadToTheEntryOfTheNextLap [
+
+	| aGame aSpaceship aSpaceship2 aCard aBoard |
+	aCard := ReversalCard new.
+	aSpaceship := Spaceship with: (OrderedCollection with: aCard).
+	aSpaceship2 := Spaceship with: OrderedCollection new.
+	aBoard := Board withSize: 20 andWormholeFrom: 3 to: 10.
+	aGame := GameBuilder new
+		         addSpaceship: aSpaceship;
+		         addSpaceship: aSpaceship2;
+		         addBoard: aBoard;
+		         addDice: (SequentialFixedDice onFaces: { 1. 10 });
+		         setLapsToWinTo: 3;
+		         build.
+
+	aGame playRoundUsing: aCard of: aSpaceship to: 10.
+
+	self assert: (aGame getLapsCompletedOf: aSpaceship2) equals: 1.
+	self assert: (aGame getPositionOf: aSpaceship2) equals: 3
+]
+
+{ #category : 'tests' }
+ReversalCardTest >> testReversalCardOnWormholeEntryOnFirstLapSendsSpaceshipToTheStartNotToNegative [
+	| aGame aSpaceship aSpaceship2 aCard aBoard |
+	aCard := ReversalCard new.
+	aSpaceship := Spaceship with: (OrderedCollection with: aCard).
+	aSpaceship2 := Spaceship with: OrderedCollection new.
+	aBoard := Board withSize: 20 andWormholeFrom: 3 to: 10.
+	aGame := GameBuilder new
+		addSpaceship: aSpaceship;
+		addSpaceship: aSpaceship2;
+		addBoard: aBoard;
+		addDice: (SequentialFixedDice onFaces: { 1. 3 });
+		setLapsToWinTo: 3;
+		build.
+	aGame playRoundUsing: aCard of: aSpaceship to: 3.
+	self assert: (aGame getLapsCompletedOf: aSpaceship2) equals: 0.
+	self assert: (aGame getPositionOf: aSpaceship2) equals: 0
+]
+
+{ #category : 'tests' }
+ReversalCardTest >> testReversalCardOnWormholeEntryOnSecondLapSendsSpaceshipToTheExitOfThePreviousLap [
+	| aGame aSpaceship aSpaceship2 aCard aBoard |
+	aCard := ReversalCard new.
+	aSpaceship := Spaceship with: (OrderedCollection with: aCard).
+	aSpaceship2 := Spaceship with: OrderedCollection new.
+	aBoard := Board withSize: 20 andWormholeFrom: 3 to: 10.
+	aGame := GameBuilder new
+		addSpaceship: aSpaceship;
+		addSpaceship: aSpaceship2;
+		addBoard: aBoard;
+		addDice: (SequentialFixedDice onFaces: { 1. 20. 1. 3 });
+		setLapsToWinTo: 3;
+		build.
+	aGame playRoundUsing: aCard of: aSpaceship to: 3.
+	self assert: (aGame getLapsCompletedOf: aSpaceship2) equals: 1.
+	self assert: (aGame getPositionOf: aSpaceship2) equals: 0.
+	aGame playRound.
+	self assert: (aGame getLapsCompletedOf: aSpaceship2) equals: 0.
+	self assert: (aGame getPositionOf: aSpaceship2) equals: 10
+]

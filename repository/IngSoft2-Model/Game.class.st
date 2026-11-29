@@ -301,6 +301,11 @@ Game >> removeActivePermanentCard: aPermanentCard [
 ]
 
 { #category : 'initialization' }
+Game >> reverseTileAt: aTileNumber [
+	board reverseTileAt: aTileNumber
+]
+
+{ #category : 'initialization' }
 Game >> spaceshipsDo: aBlock [
 	spaceships do: aBlock
 ]

@@ -2,7 +2,8 @@ Class {
 	#name : 'ReversalCard',
 	#superclass : 'PermanentCard',
 	#instVars : [
-		'affectedTile'
+		'affectedTile',
+		'affectedTileNumber'
 	],
 	#category : 'IngSoft2-Model',
 	#package : 'IngSoft2-Model'
@@ -26,9 +27,9 @@ ReversalCard >> compareID: anId [
 ]
 
 { #category : 'behavior' }
-ReversalCard >> implementEfectBy: aSpaceship on: aTile in: aGame [
-	affectedTile := aTile.
-	affectedTile reverse.
+ReversalCard >> implementEfectBy: aSpaceship on: aTileNumber in: aGame [
+	affectedTileNumber := aTileNumber.
+	aGame reverseTileAt: affectedTileNumber.
 	aGame registerThrownCard: self
 ]
 
@@ -39,12 +40,14 @@ id := 'ReversalCard-' , (0 to: 9999) atRandom asString.
 
 { #category : 'behavior' }
 ReversalCard >> undoEffect: aGame to: aTarget [
-
-	affectedTile reverse.
-	affectedTile := nil
+	aGame reverseTileAt: affectedTileNumber.
+	affectedTileNumber := nil
 ]
 
 { #category : 'behavior' }
 ReversalCard >> validTarget: aTileNumber for: aSpaceship in: aGame [
-	^ aTileNumber ifNotNil: [ aGame tileAt: aTileNumber ]
+		aTileNumber ifNil: [ ^ nil ].
+	(aGame tileAt: aTileNumber) ifNil: [ ^ nil ].
+	^ aTileNumber
+
 ]

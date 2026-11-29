@@ -197,6 +197,13 @@ Board >> initializeWith: aTileCollection andLength: aLength andWormholeFrom: anE
 ]
 
 { #category : 'initialization' }
+Board >> reverseTileAt: aTileNumber [
+	(aTileNumber = self wormholeEntryTile or: [ aTileNumber = self wormholeExitTile ])
+		ifTrue: [ ^ wormholeReversed := wormholeReversed not ].
+	(self tileAt: aTileNumber) reverse
+]
+
+{ #category : 'initialization' }
 Board >> reversedWormholeDestinationFor: aSpaceshipPosition [
 	aSpaceshipPosition = self wormholeEntryTile ifTrue: [ ^ self wormholeExitTile - self getSize ].
 	aSpaceshipPosition = self wormholeExitTile ifTrue: [ ^ self wormholeEntryTile + self getSize ].

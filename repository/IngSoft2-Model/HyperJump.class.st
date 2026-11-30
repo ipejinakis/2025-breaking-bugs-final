@@ -3,7 +3,8 @@ Class {
 	#superclass : 'Effect',
 	#instVars : [
 		'currentIndex',
-		'jumps'
+		'jumps',
+		'direction'
 	],
 	#category : 'IngSoft2-Model',
 	#package : 'IngSoft2-Model'
@@ -46,18 +47,26 @@ HyperJump >> applyTo: aSpaceship in: aGame [
 	currentIndex := currentIndex + 1.
 	jump := jumps at: currentIndex.
 	tilesToAdvance := jump asWholeParsecs // self parsecsPerTile.
-	aSpaceship moveToPosition: aSpaceship getPosition + tilesToAdvance.
+	aSpaceship moveToPosition: aSpaceship getPosition + (tilesToAdvance * direction).
 	aGame registerAppliedEffect: self
+	
+
 ]
 
 { #category : 'initialization' }
 HyperJump >> initializeWithJumps: aDistanceArray [
 
 	jumps := aDistanceArray.
-	currentIndex := 0
+	currentIndex := 0.
+	direction := 1.
 ]
 
 { #category : 'initialization' }
 HyperJump >> parsecsPerTile [
 	^ 2
+]
+
+{ #category : 'initialization' }
+HyperJump >> reversed [
+	direction := direction * -1.
 ]

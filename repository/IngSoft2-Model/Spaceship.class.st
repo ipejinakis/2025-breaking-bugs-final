@@ -67,6 +67,7 @@ Spaceship >> canPlay [
 
 { #category : 'getter' }
 Spaceship >> discardRandomCard [ 
+	cards ifEmpty: [ ^ self ].
 	cards remove: cards atRandom
 ]
 

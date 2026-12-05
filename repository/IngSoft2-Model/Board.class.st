@@ -6,7 +6,7 @@ Class {
 		'wormholeExit',
 		'tiles',
 		'length',
-		'wormholeReversed'
+		'wormholeState'
 	],
 	#classInstVars : [
 		'newPosition'
@@ -140,8 +140,7 @@ Board >> correctPositionAfterWormholeIfNeeded: aSpaceshipPosition [
 	((aSpaceshipPosition = self wormholeExitTile) and: [ aSpaceshipPosition = numberTile ]) ifTrue: [ ^ self wormholeEntryTile + self getSize].
 	aSpaceshipPosition = self wormholeEntryTile ifTrue: [ ^ self wormholeExitTile ].
 	aSpaceshipPosition = self wormholeExitTile ifTrue: [ ^ self wormholeEntryTile ]."
-	wormholeReversed ifTrue: [ ^ self reversedWormholeDestinationFor: aSpaceshipPosition ].
-	^ self wormholeDestinationFor: aSpaceshipPosition
+	^ wormholeState destinationFor: aSpaceshipPosition on: self
 ]
 
 { #category : 'initialization' }
@@ -193,13 +192,13 @@ Board >> initializeWith: aTileCollection andLength: aLength andWormholeFrom: anE
 	tiles := aTileCollection.
 	wormholeEntry := anEntry.
 	wormholeExit := anExit .
-	wormholeReversed := false.
+	wormholeState := NormalWormhole new
 ]
 
 { #category : 'initialization' }
 Board >> reverseTileAt: aTileNumber [
 	(aTileNumber = self wormholeEntryTile or: [ aTileNumber = self wormholeExitTile ])
-		ifTrue: [ ^ wormholeReversed := wormholeReversed not ].
+		ifTrue: [ ^ wormholeState := wormholeState reversed ].
 	(self tileAt: aTileNumber) reverse
 ]
 

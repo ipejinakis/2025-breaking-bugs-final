@@ -67,7 +67,6 @@ Battle >> resolveBattleBetween: aSpaceship and: opponent [
 	oponentDiceValue := self getAllValuesIncludingMercenariesOf: opponent. 
 	
 	spaceshipDiceValue > oponentDiceValue ifTrue: [ loser :=  opponent].
-	loser lowerAShield. 
-	loser moveToPosition: 0.
+	loser loseBattle.
 	loser lowerShieldsOfMercenaries
 ]

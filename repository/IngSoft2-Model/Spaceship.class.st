@@ -10,7 +10,9 @@ Class {
 		'velocity',
 		'mercenaries',
 		'id',
-		'owner'
+		'owner',
+		'protecteds',
+		'protectors'
 	],
 	#category : 'IngSoft2-Model',
 	#package : 'IngSoft2-Model'
@@ -32,7 +34,9 @@ Spaceship class >> new [
 		  velocity: 0
 		  mercenaries: OrderedCollection new
 		  owner: false
-		  id: 'Nave-' , (0 to: 9999) atRandom asString
+		  id: 'Nave-' , (0 to: 9999) atRandom asString 
+		  protectors: OrderedCollection new
+		  protecteds: OrderedCollection new
 ]
 
 { #category : 'instance creation' }
@@ -48,6 +52,8 @@ Spaceship class >> with: cardsCollection [
 		  mercenaries: OrderedCollection new
 		  owner: false
 		  id: 'Nave-' , (0 to: 9999) atRandom asString
+		  protectors: OrderedCollection new
+		  protecteds: OrderedCollection new
 ]
 
 { #category : 'comparing' }
@@ -57,6 +63,13 @@ Spaceship >> = anotherSpaceship [
 	boolean := (id = anotherSpaceship getId).
 	^ boolean.
 	
+]
+
+{ #category : 'behavior' }
+Spaceship >> absorveBattleDamage [
+
+	self lowerAShield. 
+	self canPlay ifFalse:[ self moveToPosition: 0]
 ]
 
 { #category : 'behavior' }
@@ -152,11 +165,13 @@ Spaceship >> initializeWith: aCollectionOfCards [
 	velocity := 0.
 	mercenaries := OrderedCollection new.
 	owner := false.
-	id := 'Nave-' , (0 to: 9999) atRandom asString
+	id := 'Nave-' , (0 to: 9999) atRandom asString.
+	protectors := OrderedCollection new.
+	protecteds := OrderedCollection new.
 ]
 
 { #category : 'initialization' }
-Spaceship >> initializeWithPosition: aPosition laps: aLaps shields: aShields turnsPenalize: aTurns cards: aCollectionOfCards velocity: aVelocity mercenaries: aMercenaries owner: anOwner id: anId [
+Spaceship >> initializeWithPosition: aPosition laps: aLaps shields: aShields turnsPenalize: aTurns cards: aCollectionOfCards velocity: aVelocity mercenaries: aMercenaries owner: anOwner id: anId protectors: aCollectionOfProtectors protecteds: aCollectionOfProtecteds [
 
 	position := aPosition.
 	laps := aLaps.
@@ -167,6 +182,8 @@ Spaceship >> initializeWithPosition: aPosition laps: aLaps shields: aShields tur
 	mercenaries := aMercenaries.
 	owner := anOwner.
 	id := anId.
+	protectors := aCollectionOfProtectors.
+	protecteds := aCollectionOfProtecteds.
 
 	^ self
 ]
@@ -194,6 +211,14 @@ Spaceship >> isOnSameTileAs: anotherSpaceship [
 ]
 
 { #category : 'behavior' }
+Spaceship >> loseBattle [
+	| aSpaceship |
+	self moveToPosition: 0.
+	aSpaceship := (protectors detect: [ :aProtector | aProtector canPlay ] ifNone: [ self ]) .
+	aSpaceship absorveBattleDamage
+]
+
+{ #category : 'behavior' }
 Spaceship >> lowerAShield [
 
 	shields > 0 ifTrue: [ shields := shields - 1 ]
@@ -211,8 +236,20 @@ Spaceship >> makeHimOwnerOf: aSpaceship [
 ]
 
 { #category : 'behavior' }
+Spaceship >> makeHimProtectorOf: aSpaceship [ 
+	protecteds add: aSpaceship.
+
+]
+
+{ #category : 'behavior' }
 Spaceship >> makeSpaceshipOwnedBy: aSpaceship [ 
 	owner := true.
+
+]
+
+{ #category : 'behavior' }
+Spaceship >> makeSpaceshipProtectedBy: aSpaceship [ 
+	protectors add: aSpaceship.
 
 ]
 

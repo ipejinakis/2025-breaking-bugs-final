@@ -2,7 +2,8 @@ Class {
 	#name : 'ProtectorCard',
 	#superclass : 'PermanentCard',
 	#instVars : [
-		'affectedSpaceship'
+		'affectedSpaceship',
+		'protector'
 	],
 	#category : 'IngSoft2-Model',
 	#package : 'IngSoft2-Model'
@@ -29,6 +30,7 @@ ProtectorCard >> compareID: anId [
 { #category : 'behavior' }
 ProtectorCard >> implementEfectBy: aSpaceship on: aTargetSpaceship in: aGame [
 	affectedSpaceship := aSpaceship.
+	protector := aTargetSpaceship .
 	aSpaceship makeSpaceshipProtectedBy: aTargetSpaceship.
 	aTargetSpaceship makeHimProtectorOf: aSpaceship.
 	aGame registerThrownCard: self.
@@ -42,5 +44,5 @@ id := 'ProtectorCard-' , (0 to: 9999) atRandom asString.
 { #category : 'behavior' }
 ProtectorCard >> undoEffect: aGame to: aTargetSpaceship [ 
 
-	affectedSpaceship fire: aTargetSpaceship.
+	affectedSpaceship quit: protector.
 ]

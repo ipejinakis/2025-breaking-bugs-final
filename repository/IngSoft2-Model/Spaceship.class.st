@@ -305,6 +305,11 @@ Spaceship >> penalize [
 	turnsPenalize := 0
 ]
 
+{ #category : 'behavior' }
+Spaceship >> quit: aSpaceship [ 
+	protectors remove: aSpaceship ifAbsent: [].
+]
+
 { #category : 'getter' }
 Spaceship >> receiveAtomicBomb [
 	self moveToPosition: 0.

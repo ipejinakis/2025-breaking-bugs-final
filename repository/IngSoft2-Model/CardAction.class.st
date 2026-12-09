@@ -5,11 +5,6 @@ Class {
 	#package : 'IngSoft2-Model'
 }
 
-{ #category : 'converting' }
-CardAction class >> reversed [ 
-	self subclassResponsibility
-]
-
 { #category : 'as yet unclassified' }
 CardAction class >> supplying: aCardSupplier [ 
 	^ self new initializeWith: aCardSupplier
@@ -17,5 +12,10 @@ CardAction class >> supplying: aCardSupplier [
 
 { #category : 'operations' }
 CardAction >> applyTo: aSpaceship [ 
+	self subclassResponsibility
+]
+
+{ #category : 'operations' }
+CardAction >> reversed [
 	self subclassResponsibility
 ]

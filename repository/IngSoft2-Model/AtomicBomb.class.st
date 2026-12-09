@@ -5,11 +5,6 @@ Class {
 	#package : 'IngSoft2-Model'
 }
 
-{ #category : 'converting' }
-AtomicBomb class >> reversed [
-
-]
-
 { #category : 'operations' }
 AtomicBomb >> applyTo: aSpaceship in: aGame [
 	aGame spaceshipsDo: [ :ship | ship receiveAtomicBomb ].

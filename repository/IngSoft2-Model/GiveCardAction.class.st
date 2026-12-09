@@ -9,11 +9,6 @@ Class {
 }
 
 { #category : 'as yet unclassified' }
-GiveCardAction class >> supplying: aCardSupplier [ 
-	^ self new initializeWith: aCardSupplier
-]
-
-{ #category : 'as yet unclassified' }
 GiveCardAction >> applyTo: aSpaceship [ 
 	aSpaceship receiveCard: cardSupplier value
 ]

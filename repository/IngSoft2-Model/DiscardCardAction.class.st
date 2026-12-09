@@ -8,11 +8,6 @@ Class {
 	#package : 'IngSoft2-Model'
 }
 
-{ #category : 'as yet unclassified' }
-DiscardCardAction class >> supplying: aCardSupplier [ 
-	^ self new initializeWith: aCardSupplier
-]
-
 { #category : 'initialization' }
 DiscardCardAction >> applyTo: aSpaceship [ 
 	aSpaceship discardRandomCard

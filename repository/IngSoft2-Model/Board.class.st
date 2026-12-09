@@ -8,9 +8,6 @@ Class {
 		'length',
 		'wormholeState'
 	],
-	#classInstVars : [
-		'newPosition'
-	],
 	#category : 'IngSoft2-Model',
 	#package : 'IngSoft2-Model'
 }
@@ -136,21 +133,7 @@ Board >> checkSize: aDistance [
 { #category : 'initialization' }
 Board >> correctPositionAfterWormholeIfNeeded: aSpaceshipPosition [ 
 
-	"((aSpaceshipPosition = self wormholeEntryTile) and: [ aSpaceshipPosition = numberTile ]) ifTrue: [ ^ self wormholeExitTile - self getSize].
-	((aSpaceshipPosition = self wormholeExitTile) and: [ aSpaceshipPosition = numberTile ]) ifTrue: [ ^ self wormholeEntryTile + self getSize].
-	aSpaceshipPosition = self wormholeEntryTile ifTrue: [ ^ self wormholeExitTile ].
-	aSpaceshipPosition = self wormholeExitTile ifTrue: [ ^ self wormholeEntryTile ]."
 	^ wormholeState destinationFor: aSpaceshipPosition on: self
-]
-
-{ #category : 'initialization' }
-Board >> correctPositionAfterWormholeIfNeeded: aSpaceshipPosition with: numberTile [
-
-	((aSpaceshipPosition = self wormholeEntryTile) and: [ aSpaceshipPosition = numberTile ]) ifTrue: [ ^ self wormholeExitTile - self getSize].
-	((aSpaceshipPosition = self wormholeExitTile) and: [ aSpaceshipPosition = numberTile ]) ifTrue: [ ^ self wormholeEntryTile + self getSize].
-	aSpaceshipPosition = self wormholeEntryTile ifTrue: [ ^ self wormholeExitTile ].
-	aSpaceshipPosition = self wormholeExitTile ifTrue: [ ^ self wormholeEntryTile ].
-	^ aSpaceshipPosition
 ]
 
 { #category : 'initialization' }

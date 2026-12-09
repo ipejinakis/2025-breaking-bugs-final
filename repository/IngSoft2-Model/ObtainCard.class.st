@@ -2,7 +2,6 @@ Class {
 	#name : 'ObtainCard',
 	#superclass : 'Effect',
 	#instVars : [
-		'cardSupplier',
 		'cardAction'
 	],
 	#category : 'IngSoft2-Model',
